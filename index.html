@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Komunita vysokoškoláků, které nebavilo plnit jen main-questy. Měsíční mastermind pro stavitele.">
+  <title>VŠE Startup Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-bold">VŠE</span>
+        <span class="nav-logo-light">Startup Club</span>
+      </a>
+      <a href="mailto:kuba.kasparu@gmail.com" class="nav-cta">Spoj se</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-inner">
+
+      <div class="hero-left">
+        <p class="hero-eyebrow">
+          <span class="live-dot"></span>
+          vsestartup.club
+        </p>
+        <h1 class="hero-h1">
+          Nezáleží na tom, co&nbsp;děláš<br>ve&nbsp;škole, ale co děláš<br>
+          <span class="h1-accent">mimo školu.</span>
+        </h1>
+        <p class="hero-sub">Komunita vysokoškoláků, které nebavilo plnit jen&nbsp;main-questy.</p>
+        <div class="hero-btns">
+          <a href="mailto:kuba.kasparu@gmail.com" class="btn-primary">
+            Spoj se se zakladatelem
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#co-delame" class="btn-ghost scroll-link">Zjisti více</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stars-field" id="starsField"></div>
+        <div class="rocket-wrap">
+          <!-- Rocket + integrated flame in one SVG -->
+          <svg class="rocket-svg" viewBox="0 0 180 420" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#252555"/>
+                <stop offset="45%" stop-color="#1c1c44"/>
+                <stop offset="100%" stop-color="#0d0d1e"/>
+              </linearGradient>
+              <linearGradient id="noseGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2a2a58"/>
+                <stop offset="60%" stop-color="#1a1a3a"/>
+                <stop offset="100%" stop-color="#0d0d1e"/>
+              </linearGradient>
+              <linearGradient id="finGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e1e42"/>
+                <stop offset="100%" stop-color="#0a0a18"/>
+              </linearGradient>
+              <linearGradient id="engineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#161630"/>
+                <stop offset="100%" stop-color="#08080f"/>
+              </linearGradient>
+              <radialGradient id="winGlow" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="flameCore" cx="50%" cy="20%" r="60%">
+                <stop offset="0%" stop-color="#fff7" stop-opacity="0.9"/>
+                <stop offset="40%" stop-color="#fde68a" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="flameMid" cx="50%" cy="10%" r="60%">
+                <stop offset="0%" stop-color="#e879f9" stop-opacity="0.8"/>
+                <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="flameOuter" cx="50%" cy="5%" r="55%">
+                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="softGlow">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="9"/>
+              </filter>
+            </defs>
+
+            <!-- ── Flames ── -->
+            <!-- Outer glow halo -->
+            <ellipse class="fl-halo" cx="90" cy="320" rx="36" ry="26" fill="#7c3aed" fill-opacity="0.18" filter="url(#softGlow)"/>
+            <!-- Outer flame -->
+            <ellipse class="fl-outer" cx="90" cy="308" rx="28" ry="42" fill="url(#flameOuter)"/>
+            <!-- Mid flame -->
+            <ellipse class="fl-mid" cx="90" cy="302" rx="18" ry="30" fill="url(#flameMid)"/>
+            <!-- Core flame -->
+            <ellipse class="fl-core" cx="90" cy="296" rx="10" ry="18" fill="url(#flameCore)"/>
+
+            <!-- ── Fins ── -->
+            <!-- Left main fin -->
+            <path d="M63 198 L22 275 L57 262 L63 248 Z" fill="url(#finGrad)" stroke="#1e1e3e" stroke-width="0.8"/>
+            <!-- Right main fin -->
+            <path d="M117 198 L158 275 L123 262 L117 248 Z" fill="url(#finGrad)" stroke="#1e1e3e" stroke-width="0.8"/>
+            <!-- Left small fin -->
+            <path d="M63 230 L36 258 L60 253 Z" fill="#141430" stroke="#1a1a36" stroke-width="0.6"/>
+            <!-- Right small fin -->
+            <path d="M117 230 L144 258 L120 253 Z" fill="#141430" stroke="#1a1a36" stroke-width="0.6"/>
+
+            <!-- ── Engine bell ── -->
+            <path d="M62 258 L52 286 L128 286 L118 258 Z" fill="url(#engineGrad)" stroke="#1e1e3e" stroke-width="1"/>
+            <rect x="60" y="262" width="60" height="3" rx="1" fill="#1a1a38"/>
+            <rect x="57" y="268" width="66" height="3" rx="1" fill="#161630"/>
+            <rect x="54" y="274" width="72" height="3" rx="1" fill="#121224"/>
+            <!-- Engine inner -->
+            <ellipse cx="90" cy="286" rx="22" ry="5" fill="#0a0a16" stroke="#7c3aed" stroke-width="0.5" stroke-opacity="0.4"/>
+
+            <!-- ── Body ── -->
+            <rect x="60" y="75" width="60" height="186" rx="6" fill="url(#bodyGrad)" stroke="#252550" stroke-width="1"/>
+            <!-- Left highlight (3D illusion) -->
+            <rect x="60" y="75" width="13" height="186" rx="6" fill="white" fill-opacity="0.04"/>
+            <!-- Right shadow -->
+            <rect x="107" y="75" width="13" height="186" rx="6" fill="black" fill-opacity="0.25"/>
+
+            <!-- Body panel seams -->
+            <line x1="60" y1="155" x2="120" y2="155" stroke="#1e1e3c" stroke-width="0.8"/>
+            <line x1="60" y1="200" x2="120" y2="200" stroke="#1e1e3c" stroke-width="0.8"/>
+
+            <!-- Accent stripe -->
+            <rect x="60" y="205" width="60" height="5" rx="1" fill="#7c3aed" fill-opacity="0.75"/>
+            <rect x="60" y="213" width="60" height="2" rx="1" fill="#a855f7" fill-opacity="0.35"/>
+
+            <!-- ── Nose cone ── -->
+            <path d="M60 75 Q90 6 120 75 Z" fill="url(#noseGrad)" stroke="#252550" stroke-width="1"/>
+            <!-- Nose highlight -->
+            <path d="M60 75 Q68 38 75 20 Q64 44 64 75 Z" fill="white" fill-opacity="0.05"/>
+
+            <!-- ── Window ── -->
+            <circle cx="90" cy="128" r="21" fill="#07070d" stroke="#7c3aed" stroke-width="1.8" filter="url(#glow)"/>
+            <circle cx="90" cy="128" r="16" fill="#0d0d1e"/>
+            <circle cx="90" cy="128" r="16" fill="url(#winGlow)"/>
+            <!-- Reflection -->
+            <ellipse cx="84" cy="121" rx="6" ry="3.5" fill="white" fill-opacity="0.22" transform="rotate(-30 84 121)"/>
+
+            <!-- Small detail circles -->
+            <circle cx="75" cy="173" r="4.5" fill="#0d0d20" stroke="#252548" stroke-width="1"/>
+            <circle cx="105" cy="173" r="4.5" fill="#0d0d20" stroke="#252548" stroke-width="1"/>
+
+            <!-- ── Antenna ── -->
+            <line x1="90" y1="7" x2="90" y2="2" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="90" cy="1.5" r="3" fill="#a855f7" filter="url(#glow)"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+    <div class="hero-scroll-hint">
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ─── CO DĚLÁME ─── -->
+  <section class="section" id="co-delame">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Co děláme</span>
+        <h2>Tři věci. Děláme je dobře.</h2>
+      </div>
+      <div class="cards-row">
+        <div class="feat-card reveal">
+          <div class="feat-icon">🧠</div>
+          <h3>Mastermind každý měsíc</h3>
+          <p>Uzavřená skupina max. 5 lidí. Sdílíš výzvy, dostáváš zpětnou vazbu od lidí, kteří to myslí vážně.</p>
+          <span class="feat-badge">max. 5 lidí</span>
+        </div>
+        <div class="feat-card reveal" style="--reveal-delay:80ms">
+          <div class="feat-icon">🔗</div>
+          <h3>Sdílení sítě</h3>
+          <p>Znáš někoho, kdo by pomohl ostatním? Propojíme tě. Síť funguje, jen pokud ji aktivně tvoříš.</p>
+        </div>
+        <div class="feat-card reveal" style="--reveal-delay:160ms">
+          <div class="feat-icon">💡</div>
+          <h3>Sdílení znalostí</h3>
+          <p>Co ses naučil mimo školu? Sdílíme tipy, zdroje, zkušenosti. Žádné osnovy — jen praktické věci.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MASTERMIND OSNOVA ─── -->
+  <section class="section section-alt" id="mastermind">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Formát</span>
+        <h2>Jak vypadá mastermind?</h2>
+      </div>
+      <div class="agenda">
+        <div class="agenda-item reveal">
+          <span class="agenda-n">01</span>
+          <div class="agenda-body">
+            <h3>"Dělám tohle a tohle"</h3>
+            <p>Krátké update, co se u tebe děje.</p>
+          </div>
+        </div>
+        <div class="agenda-item reveal">
+          <span class="agenda-n">02</span>
+          <div class="agenda-body">
+            <h3>"Teď se nejvíce soustředím na XY, protože Z"</h3>
+            <p>Tvůj hlavní focus a důvod za ním.</p>
+          </div>
+        </div>
+        <div class="agenda-item reveal">
+          <span class="agenda-n">03</span>
+          <div class="agenda-body">
+            <h3>"Nejvíc mě brzdí..."</h3>
+            <p>Kde se zasekáváš. Co blokuje progres.</p>
+          </div>
+        </div>
+        <div class="agenda-item reveal">
+          <span class="agenda-n">04</span>
+          <div class="agenda-body">
+            <h3>"Váhám nad tímhle"</h3>
+            <p>Rozhodnutí, kde chceš pohled zvenku.</p>
+          </div>
+        </div>
+        <div class="agenda-item reveal">
+          <span class="agenda-n">05</span>
+          <div class="agenda-body">
+            <h3>"Bylo by skvělý kdyby..."</h3>
+            <p>Konkrétní pomoc, kterou hledáš od skupiny.</p>
+          </div>
+        </div>
+      </div>
+      <p class="agenda-tagline">Každý dostane prostor. Každý přijde připravený.</p>
+    </div>
+  </section>
+
+  <!-- ─── ČLENOVÉ ─── -->
+  <section class="section" id="clenove">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Komunita</span>
+        <h2>Kdo už je v klubu?</h2>
+      </div>
+      <div class="members-grid">
+        <div class="member-card reveal" style="--hue:260">
+          <div class="member-av">JK</div>
+          <div class="member-info">
+            <h4>Jakub K.</h4>
+            <p>Stavím edtech app pro středoškoláky</p>
+          </div>
+        </div>
+        <div class="member-card reveal" style="--hue:310;--reveal-delay:80ms">
+          <div class="member-av">TM</div>
+          <div class="member-info">
+            <h4>Tereza M.</h4>
+            <p>Rozjíždím e-shop s udržitelnou módou</p>
+          </div>
+        </div>
+        <div class="member-card reveal" style="--hue:200;--reveal-delay:160ms">
+          <div class="member-av">OP</div>
+          <div class="member-info">
+            <h4>Ondřej P.</h4>
+            <p>Freelance developer, hledám první B2B klienty</p>
+          </div>
+        </div>
+        <div class="member-card member-open reveal" style="--reveal-delay:240ms">
+          <div class="member-av member-av-open">+</div>
+          <div class="member-info">
+            <h4 class="open-label">Jedno místo volné</h4>
+            <span class="pulse-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── JAK TO FUNGUJE ─── -->
+  <section class="section section-alt" id="jak-to-funguje">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-label">Přijetí</span>
+        <h2>Jak to funguje?</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-circle">1</div>
+          <h3>Napiš mi</h3>
+          <p>Pošli e-mail a řekni mi v pár větách, na čem pracuješ.</p>
+        </div>
+        <div class="step reveal" style="--reveal-delay:80ms">
+          <div class="step-circle">2</div>
+          <h3>Krátký call</h3>
+          <p>15–20 minut. Zjistíme, jestli si sedíme.</p>
+        </div>
+        <div class="step reveal" style="--reveal-delay:160ms">
+          <div class="step-circle">3</div>
+          <h3>Zkušební mastermind</h3>
+          <p>Přijdeš jednou jako host. Bez závazku.</p>
+        </div>
+        <div class="step reveal" style="--reveal-delay:240ms">
+          <div class="step-circle">4</div>
+          <h3>Přijetí</h3>
+          <p>Pokud to funguje oběma stranám, vítej v klubu.</p>
+        </div>
+      </div>
+      <div class="steps-cta reveal">
+        <a href="mailto:kuba.kasparu@gmail.com" class="btn-primary">
+          Začni tady
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section class="section" id="faq">
+    <div class="container container-narrow">
+      <div class="sec-header">
+        <span class="sec-label">FAQ</span>
+        <h2>Otázky</h2>
+      </div>
+      <div class="accordion">
+        <div class="acc-item reveal">
+          <button class="acc-btn">
+            Pro koho je klub?
+            <svg class="acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="acc-panel">
+            <p>Pro vysokoškoláky, kteří vedle školy aktivně budují — startup, freelance, projekt. Není to pro lidi, kteří teprve zvažují začít.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <button class="acc-btn">
+            Kolik to stojí?
+            <svg class="acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="acc-panel">
+            <p>Nic. Klub není monetizovaný. Jedinou "cenou" je kvalita toho, co přinášíš.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <button class="acc-btn">
+            Jak často se potkáváte?
+            <svg class="acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="acc-panel">
+            <p>Jednou měsíčně, cca 90 minut. Online nebo v Praze.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <button class="acc-btn">
+            Kolik vás je?
+            <svg class="acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="acc-panel">
+            <p>Maximálně 5 lidí. Záměrně malá skupina — aby byl prostor pro každého.</p>
+          </div>
+        </div>
+        <div class="acc-item reveal">
+          <button class="acc-btn">
+            Co když to nebude fungovat?
+            <svg class="acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="acc-panel">
+            <p>Kdykoli můžeš odejít. Bez dramat.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-name">VŠE Startup Club</span>
+          <span class="footer-tagline">Komunita, která staví.</span>
+        </div>
+        <a href="mailto:kuba.kasparu@gmail.com" class="footer-email">kuba.kasparu@gmail.com</a>
+        <span class="footer-copy">© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
